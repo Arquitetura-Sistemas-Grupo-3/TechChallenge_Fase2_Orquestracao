@@ -106,7 +106,7 @@ services:
         condition: service_healthy
 
 
-  webapipagamento:
+  payment-api:
     build: 
       context: ../PaymentAPI
       dockerfile: Dockerfile
@@ -125,6 +125,10 @@ services:
       RabbitMQ__VirtualHost: "/"
       RabbitMQ__Username: ${RABBITMQ_USER}
       RabbitMQ__Password: ${RABBITMQ_PASSWORD}
+      RabbitMQ__QueueName: "PaymentProcessedEvent"
+      RabbitMQ__ExchangeName: "pagamento.eventos"
+      RabbitMQ__FilaNotificacoes: "notifications-payment-processed"
+      RabbitMQ__FilaCatalogo: "catalog-payment-processed"
 
   catalog-api:
     build:
