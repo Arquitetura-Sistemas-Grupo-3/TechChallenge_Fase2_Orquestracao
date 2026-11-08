@@ -113,6 +113,56 @@ Crie o arquivo `.env` na raiz (ele não é versionado, não faça commit dele) e
 docker compose up --build
 ```
 
+## Iniciando o cluster Kubernetes
+
+Além do Docker Compose, o projeto inclui manifests Kubernetes na pasta `k8s/`. Para iniciar os serviços usando o Kubernetes do Docker Desktop:
+
+1. No Docker Desktop, habilite o Kubernetes em **Settings > Kubernetes** e aguarde o cluster ficar pronto.
+
+2. Na raiz do repositório, selecione o contexto do Docker Desktop e confirme a conexão:
+
+   ```bash
+   kubectl config use-context docker-desktop
+   kubectl cluster-info
+   kubectl get nodes
+   ```
+
+3. Aplique os manifests:
+
+   ```bash
+   kubectl apply -f k8s/
+   ```
+
+4. Acompanhe a inicialização dos pods:
+
+   ```bash
+   kubectl get pods -w
+   ```
+
+   Aguarde até que os pods estejam prontos. A primeira inicialização demora aproximadamente **um minutinho** para subir tudo; se as imagens ainda precisarem ser baixadas, pode levar um pouco mais.
+
+As APIs Catalog e Users são expostas por `NodePort`, nas portas `30001` e `30002`, respectivamente. No Docker Desktop, acesse `http://localhost:30001` para a Catalog API e `http://localhost:30002` para a Users API.
+
+Os serviços do tipo `ClusterIP` não ficam acessíveis diretamente pela máquina host. Para acessá-los durante os testes locais, abra um terminal para cada serviço e use `kubectl port-forward`, mantendo o comando em execução enquanto estiver testando. Por exemplo, para acessar a Payments API na porta local `5003`:
+
+```bash
+kubectl port-forward svc/payments-api 5003:8080
+```
+
+Depois, acesse `http://localhost:5003`. Para encaminhar a Notifications API para a porta local `5002`, use:
+
+```bash
+kubectl port-forward svc/notifications-api 5002:8080
+```
+
+O `port-forward` é necessário para acessar esses serviços a partir da máquina host nos testes; a comunicação entre serviços dentro do cluster ocorre pela rede Kubernetes.
+
+Para encerrar os recursos criados no cluster:
+
+```bash
+kubectl delete -f k8s/
+```
+
 ## Problemas comuns
 
 | Sintoma | Causa / solução |
