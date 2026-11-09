@@ -9,6 +9,7 @@ Repositório orquestrador do Tech Challenge Fase 2. Ele reúne as APIs como **gi
 | CatalogAPI | `services/catalog-api` | `TechChallenge_Fase2_CatalogAPI` | `main` |
 | NotificationAPI | `services/notification-api` | `TechChallenge_Fase2_NotificationAPI` | `main` |
 | UsersAPI | `services/users-api` | `TechChallenge_Fase2_UsersAPI` | `master` |
+| PaymentAPI | `services/payments-api` | `TechChallenge_Fase2_PaymentAPI` | `master` |
 
 Todos na organização `Arquitetura-Sistemas-Grupo-3`.
 
